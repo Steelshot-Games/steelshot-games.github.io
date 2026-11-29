@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steelshot Games</title>
+<meta name="description" content="Steelshot Games is a one-person studio making pixel shooters. Our first game is Feel The Wrath.">
+<meta property="og:title" content="Steelshot Games">
+<meta property="og:description" content="A one-person studio making pixel shooters. Our first game is Feel The Wrath.">
+<meta property="og:image" content="https://steelshot-games.github.io/assets/og.png">
+<meta name="theme-color" content="#121316">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<style>
+@font-face{font-family:"Press Start";src:url(assets/pressstart.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Pixelify";font-weight:400;src:url(assets/pixelify-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Pixelify";font-weight:500;src:url(assets/pixelify-500.woff2) format("woff2");font-display:swap}
+:root{
+  --pit:#121316; --plate:#1d1f23; --plate-hi:#2a2d33; --seam:#0a0b0d;
+  --steel:#9aa2ad; --rivet:#b7bec8; --copper:#d9925a; --copper-hi:#f2c08f; --bone:#ebe4d9;
+}
+*{box-sizing:border-box}
+html{background:var(--pit);color:var(--bone);font:400 19px/1.6 "Pixelify",system-ui,sans-serif}
+body{margin:0;
+  /* faint steel plates: seams every 320px */
+  background:
+    linear-gradient(var(--seam) 2px,transparent 2px) 0 0/100% 320px,
+    linear-gradient(90deg,var(--seam) 2px,transparent 2px) 0 0/480px 100%,
+    radial-gradient(1200px 600px at 20% -10%,#23262c 0%,transparent 70%),
+    var(--pit)}
+a{color:var(--copper-hi);text-underline-offset:4px}
+a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--copper-hi);outline-offset:3px}
+img{image-rendering:pixelated;display:block}
+.wrap{width:min(1080px,100% - 40px);margin:0 auto}
+.px{font-family:"Press Start",monospace;letter-spacing:.04em;line-height:1.35}
+
+/* ---------- hero: the shield is the one loud thing on the page ---------- */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center;padding:110px 0 90px}
+.hero img{width:300px;height:300px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.7))}
+.hero h1{margin:0;font-size:clamp(34px,6vw,66px);color:var(--copper);text-shadow:0 5px 0 #3a2312,0 0 0 #000}
+.hero h1 span{display:block;font-size:.42em;color:var(--steel);text-shadow:none;margin-top:18px;letter-spacing:.5em}
+.hero p{max-width:30em;margin:28px 0 0;font-size:22px;color:#d6cfc4}
+.links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-size:18px}
+
+/* ---------- riveted plate ---------- */
+.plate{position:relative;background:linear-gradient(180deg,var(--plate-hi),var(--plate) 40%);border:2px solid #000;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.06),inset 0 -3px 0 rgba(0,0,0,.45),0 14px 30px rgba(0,0,0,.55)}
+.plate::before{content:"";position:absolute;inset:8px;pointer-events:none;background:radial-gradient(circle,var(--rivet) 0 1.5px,#3c4047 2px 3px,transparent 3.5px) 0 0/8px 8px no-repeat,radial-gradient(circle,var(--rivet) 0 1.5px,#3c4047 2px 3px,transparent 3.5px) 100% 0/8px 8px no-repeat,radial-gradient(circle,var(--rivet) 0 1.5px,#3c4047 2px 3px,transparent 3.5px) 0 100%/8px 8px no-repeat,radial-gradient(circle,var(--rivet) 0 1.5px,#3c4047 2px 3px,transparent 3.5px) 100% 100%/8px 8px no-repeat}
+
+h2{font-family:"Press Start",monospace;font-size:18px;color:var(--steel);margin:0 0 22px;font-weight:400}
+section{padding:40px 0}
+
+/* ---------- game card ---------- */
+.game{display:grid;grid-template-columns:1fr}
+.game .shot{border-bottom:2px solid #000;background:#000;aspect-ratio:16/9}
+.game .shot img{width:100%;height:100%;object-fit:cover;image-rendering:auto}
+.game .info{display:grid;grid-template-columns:240px 1fr;gap:8px 34px;align-items:start}
+.game .info{padding:34px 34px 32px}
+.game .info img.title{width:240px;max-width:100%;image-rendering:auto;mix-blend-mode:lighten;margin-top:-4px}
+.game .info p{margin:0 0 16px}
+.news{border-left:4px solid var(--copper);padding:6px 0 6px 14px;margin:20px 0 24px;font-size:17px;color:#d6cfc4}
+.news b{font-family:"Press Start",monospace;font-weight:400;font-size:12px;color:var(--copper-hi);display:block;margin-bottom:6px}
+
+/* chunky pixel button */
+.btn{display:inline-block;font-family:"Press Start",monospace;font-size:13px;text-decoration:none;color:#1a0f07;background:var(--copper);
+  padding:15px 18px;margin:0 12px 12px 0;box-shadow:0 0 0 3px #000,inset 0 -4px 0 #9c5a2a,inset 0 3px 0 var(--copper-hi);transition:transform .08s}
+.btn:hover{color:#1a0f07;background:#e6a16a}
+.btn:active{transform:translateY(2px);box-shadow:0 0 0 3px #000,inset 0 -2px 0 #9c5a2a}
+.btn.steel{background:#59606a;color:var(--bone);box-shadow:0 0 0 3px #000,inset 0 -4px 0 #343941,inset 0 3px 0 #8a929d}
+.btn.steel:hover{background:#68707b;color:#fff}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cols .plate{padding:30px 32px}
+.cols p{margin:0 0 12px}
+footer{padding:50px 0 70px;color:#7d838c;font-size:16px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;gap:28px;padding:60px 0 50px;text-align:left}
+  .hero img{width:180px;height:180px}
+  .game,.cols{grid-template-columns:1fr}
+  .game .info{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <img src="assets/shield.png" width="300" height="300" alt="Steelshot Games logo: a riveted steel shield with a copper bullet">
+    <div>
+      <h1 class="px">STEELSHOT<span>GAMES</span></h1>
+      <p>A one-person studio making pixel shooters. Fast fights, lots of guns, and a community that helps shape every update.</p>
+      <nav class="links" aria-label="Find us">
+        <a href="https://discord.gg/zEzJUzzAPj">Discord</a>
+        <a href="https://aces22378-dev.itch.io/feel-the-wrath">itch.io</a>
+        <a href="https://www.tiktok.com/@feel_the_wrath_">TikTok</a>
+        <a href="https://github.com/Steelshot-Games">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <section aria-labelledby="games">
+    <h2 id="games">GAMES</h2>
+    <article class="plate game">
+      <div class="shot"><img src="assets/ftw-shot.webp" width="1920" height="1080" alt="A Gun Game match in Feel The Wrath on the snowy Frostline map, with five players and a kill feed"></div>
+      <div class="info">
+        <img class="title" src="assets/ftw-title.webp" width="525" height="287" alt="Feel The Wrath">
+        <div>
+        <p>A gritty top-down arena shooter. Over 100 weapons, live ranked PvP, co-op, Endless waves and a tech tree to grind through.</p>
+        <div class="news"><b>v2.0.0 · DEC 4, 2026</b>Major Content Additions: levels, tournaments, Gun Game, FFA, the Daily Challenge, two new maps and Season 1.</div>
+        <a class="btn" href="https://aces22378-dev.itch.io/feel-the-wrath">GET IT · $2.50</a>
+        <a class="btn steel" href="https://discord.gg/zEzJUzzAPj">JOIN DISCORD</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="cols" aria-label="About and contact">
+    <div class="plate">
+      <h2>THE STUDIO</h2>
+      <p>Steelshot is Aces: design, code, servers and updates. Art, music and sound come from talented artists, credited in every game.</p>
+      <p>Players test new features early, report bugs in Discord, and see their ideas show up in the next build.</p>
+    </div>
+    <div class="plate">
+      <h2>CONTACT</h2>
+      <p>Bugs, business or just saying hi:</p>
+      <p><a href="mailto:feelthewrath.dev@gmail.com">feelthewrath.dev@gmail.com</a></p>
+      <p>The fastest way to reach us is the <a href="https://discord.gg/zEzJUzzAPj">Discord server</a>.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Steelshot Games</span>
+    <span>Feel The Wrath™ is a game by Steelshot Games.</span>
+  </footer>
+</main>
+</body>
+</html>
